@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Lock 💖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Parisienne&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+  }
+
+  /* Heart rain animation */
+  .heart {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ff4d6d;
+    transform: rotate(45deg);
+    animation: fall linear infinite;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ff4d6d;
+    border-radius: 50%;
+  }
+
+  .heart::before {
+    top: -7.5px;
+    left: 0;
+  }
+  .heart::after {
+    left: 7.5px;
+    top: 0;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Lock box */
+  .lock-box {
+    position: relative;
+    z-index: 2;
+    background: #fff0f5;
+    padding: 40px 30px;
+    border-radius: 25px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    border: 2px solid #ff6f91;
+  }
+
+  h2 {
+    color: #ff4d6d;
+    font-family: 'bodoni', cursive;
+    font-size: 32px;
+    margin-bottom: 0px;
+     -webkit-text-stroke: 1px  rgb(251, 152, 167)
+  }
+
+  h3 {
+    color: #ff4d6d;
+    font-family: 'bodoni', cursive;
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  input[type="password"] {
+    padding: 15px;
+    width: 80%;
+    border-radius: 12px;
+    border: 2px solid #ff6f91;
+    font-size: 20px;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  input[type="password"]:focus {
+    border-color: #ff1a75;
+    box-shadow: 0 0 10px rgba(255,26,117,0.5);
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 15px;
+    background: #ff6f91;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #ff1a75;
+    transform: scale(1.05);
+  }
+  
+</style>
+</head>
+<body>
+
+<!-- Falling hearts -->
+<script>
+  for(let i=0;i<40;i++){
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random()*100 + 'vw'; // random horizontal
+    heart.style.top = '-20px'; // start above the screen
+    heart.style.animationDuration = 3 + Math.random()*5 + 's';
+    heart.style.animationDelay = Math.random()*5 + 's';
+    document.body.appendChild(heart);
+  }
+</script>
+
+<div class="lock-box">
+  <h2>When was the First time we met
+  </h2>
+  <h3> (Hint: It's 6-number)</h3>
+  <input type="password" id="password" placeholder="Type the code..." maxlength="6">
+  <br>
+  <button onclick="checkPassword()">Open</button>
+</div>
+
+<script>
+  const correctPassword = "110925";
+
+  function checkPassword() {
+    const input = document.getElementById("password").value;
+
+    if(input === correctPassword){
+        // Reset song to start from the beginning
+        localStorage.setItem("playMusic", "true");  // enable music
+        localStorage.setItem("musicTime", 0);       // start from beginning
+        window.location.href = "gifts.html";       // go to next page
+    } else {
+        window.location.href = "retry.html";
+    }
+  }
+</script>
+
+
+
+<audio id="bgMusic" loop style="display:none">
+  <source src="song1.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>

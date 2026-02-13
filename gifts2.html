@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Flower for You 🌸</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #f6c1cc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.book {
+  width: 90%;
+  max-width: 1100px;
+  height: 600px;
+  display: flex;
+  background: #fbe4ea;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    max-height: 700px;
+
+    aspect-ratio: 1 / 1;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* no cropping */
+}
+
+/* LEFT PAGE */
+.left-page {
+  width: 50%;
+  background: #f4b6c2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* RIGHT PAGE */
+.right-page {
+  width: 50%;
+  background: #fffafc;
+  padding: 40px;
+}
+
+.right-page h1 {
+  color: #d6336c;
+  margin-bottom: 20px;
+}
+
+.right-page p {
+  line-height: 1.8;
+  color: #333;
+}
+
+.back {
+  margin-top: 30px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.back:hover {
+  background: #d6336c;
+}
+video{
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+  <!-- LEFT PAGE -->
+  <div class="left-page">
+    <div class="media-card">
+      <video src="videogift2.mp4" autoplay loop muted></video>
+    </div>
+  </div>
+
+  <!-- RIGHT PAGE -->
+  <div class="right-page">
+    <h1>Something I made for u 🐷</h1>
+
+    <p> Sorry i can't be there with you on the 14th. jd i made you something, i hope you liked it. nanti real giftnya nyusul tanggal 15 yaa. oke lanjut ke 3rd gift.   </p>
+    <p>
+      Sorry yaa kalau jelek, masih belajar 🙂. 
+    </p>
+    
+    <button class="back" onclick="location.href='gifts.html'">
+      ← Back to gifts
+    </button>
+  </div>
+
+</div>
+<script>
+localStorage.setItem("gift2","opened");
+</script>
+<audio id="bgMusic" loop>
+  <source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const music = document.getElementById("bgMusic");
+
+    // Restore last saved time
+    const savedTime = localStorage.getItem("musicTime");
+    if(savedTime){
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    // Play if it was playing
+    if(localStorage.getItem("playMusic") === "true"){
+        music.play().catch(() => {});
+    }
+
+    // Keep saving current time
+    music.addEventListener("timeupdate", function(){
+        localStorage.setItem("musicTime", music.currentTime);
+    });
+});
+</script>
+
+</body>
+</html>

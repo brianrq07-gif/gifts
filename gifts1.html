@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Letter for You 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #fcced7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+/* BOOK */
+.book {
+  width: 90%;
+  max-width: 1100px;
+  height: 600px;
+  display: flex;
+  background: #fbe4ea;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+
+/* LEFT PAGE */
+.left-page {
+  width: 50%;
+  background: #fbb7c5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* PHOTO CARD */
+.photo-card {
+  background: white;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transform: rotate(-2deg);
+}
+
+.photo-card img {
+  width: 280px;
+  display: block;
+}
+
+/* Stickers */
+.sticker {
+  position: absolute;
+  font-size: 36px;
+}
+
+.sticker.heart {
+  top: 20px;
+  right: 30px;
+}
+
+.sticker.star {
+  bottom: 40px;
+  left: 40px;
+}
+
+/* RIGHT PAGE */
+.right-page {
+  width: 50%;
+  background: #fffafc;
+  padding: 40px;
+  position: relative;
+}
+
+/* Lined paper */
+.lines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 28px,
+    #f1c5d1 29px
+  );
+  pointer-events: none;
+}
+
+/* Letter content */
+.letter {
+  position: relative;
+  z-index: 1;
+}
+
+.letter h1 {
+  color: #d6336c;
+  margin-bottom: 20px;
+}
+
+.letter p {
+  line-height: 1.9;
+  color: #333;
+  font-size: 15px;
+}
+
+/* Back button */
+.back {
+  margin-top: 25px;
+  padding: 10px 20px;
+  border: none;
+  background: #f73a5c;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.back:hover {
+  background: #d6336c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+  <!-- LEFT -->
+  <div class="left-page">
+    <div class="photo-card">
+      <!-- replace image -->
+      <img src="photo gift 1.jpeg" alt="Us">
+    </div>
+
+    <div class="sticker heart">🥰</div>
+    <div class="sticker star">🌸</div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-page">
+    <div class="lines"></div>
+
+    <div class="letter">
+      <h1>Happy Valentine's Day Bodd!</h1>
+      <p>
+       Love you to the moon and back,
+      </p>
+      <p>You're the first girl that i ever celebrate valentine with. Thank you for being a wonferful girlfriend. I promise you i will always love you. Also thank you for always being there for me. im sorry if i ever did something that hurt you. please tell me if i do so.</p>
+      <p>
+      sorry i can't be there with you on valentine's day. I really" miss youuu. gamau LDR lagii 😔. but we'll meet on the 15th 😊. can't wait to see you.
+      </p>
+
+      <p>
+       P.S you mean the world to me and i won't ever leave youu. ❤️
+      </p>
+
+      <button class="back" onclick="location.href='gifts.html'">
+        ← Back to gifts
+      </button>
+    </div>
+  </div>
+
+</div>
+<script>
+localStorage.setItem("gift1","opened");
+</script>
+<audio id="bgMusic" loop>
+  <source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const music = document.getElementById("bgMusic");
+
+    // Restore last saved time
+    const savedTime = localStorage.getItem("musicTime");
+    if(savedTime){
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    // Play if it was playing
+    if(localStorage.getItem("playMusic") === "true"){
+        music.play().catch(() => {});
+    }
+
+    // Keep saving current time
+    music.addEventListener("timeupdate", function(){
+        localStorage.setItem("musicTime", music.currentTime);
+    });
+});
+</script>
+
+</script>
+
+</body>
+</html>

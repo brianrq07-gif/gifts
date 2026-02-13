@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gift 3 💕</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd1dc, #ff9a9e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Main container */
+.container {
+  width: 90%;
+  max-width: 850px;
+  background: #fffafc;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  padding: 50px;
+  text-align: center;
+  position: relative;
+}
+
+/* Title */
+.container h1 {
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+.container h3 {
+  color: #888;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+/* Message box */
+.message {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  line-height: 1;
+  color: #444;
+}
+
+/* Hearts decoration */
+.heart {
+  position: absolute;
+  font-size: 22px;
+}
+
+.h1 { top: 20px; left: 30px; }
+.h2 { top: 20px; right: 30px; }
+.h3 { bottom: 90px; left: 40px; }
+.h4 { bottom: 90px; right: 40px; }
+
+/* Continue button */
+.continue {
+  margin-top: 40px;
+}
+
+.continue button {
+  background: #ff4d6d;
+  border: none;
+  color: white;
+  padding: 14px 35px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.continue button:hover {
+  background: #ff335a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- hearts -->
+  <div class="heart h1">💗</div>
+  <div class="heart h2">💗</div>
+  <div class="heart h3">💞</div>
+  <div class="heart h4">💞</div>
+
+  <h1>Gift 3🎁</h1>
+  <h3>Memories Recap</h3>
+
+  <div class="message">
+    <p>
+      Di gift ini isinya foto" recap up until now.
+    </p>
+    <p>
+      Sorry ya kalau ga lengkap, aku jarang foto orangnya. Sorry yaaa alay.
+    </p>
+    <p>
+      Love you always ❤️
+    </p>
+  </div>
+
+  <div class="continue">
+    <button onclick="location.href='gifts3(1).html'">
+      Continue →
+    </button>
+    <!-- Hidden audio -->
+<audio id="bgMusic" loop style="display:none">
+  <source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+// If music was started before, try to play it
+if(localStorage.getItem('musicPlaying') === 'true'){
+    music.play().catch(() => {
+        // Mobile may need a tap to start
+        console.log("User interaction required to play audio on mobile.");
+    });
+}
+</script>
+  </div>
+
+</div>
+<script>
+localStorage.setItem("gift3","opened");
+</script>
+<audio id="bgMusic" loop>
+  <source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const music = document.getElementById("bgMusic");
+
+    // Restore last saved time
+    const savedTime = localStorage.getItem("musicTime");
+    if(savedTime){
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    // Play if it was playing
+    if(localStorage.getItem("playMusic") === "true"){
+        music.play().catch(() => {});
+    }
+
+    // Keep saving current time
+    music.addEventListener("timeupdate", function(){
+        localStorage.setItem("musicTime", music.currentTime);
+    });
+});
+</script>
+
+</body>
+</html>

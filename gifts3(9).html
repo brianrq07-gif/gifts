@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Moment 💗</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9a9e, #ffd1dc);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: white;
+  backdrop-filter: blur(15px);
+  padding: 50px;
+  border-radius: 25px;
+  width: 75%;
+  max-width: 900px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.photo img {
+  width: 350px;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.message {
+  color: #5a2a2a;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.message h2 {
+  margin-top: 0;
+  color: #c94f7c;
+}
+
+.nav {
+  bottom: 20px;
+  display: flex;
+  gap: 10px; /* space between Back and Next buttons */
+  left: 30px; /* distance from the left edge */
+}
+
+.nav button {
+  background: #ff4d6d;
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  
+  <div class="photo">
+    <img src="foto17.jpeg" alt="Our Memory">
+  </div>
+
+  <div class="message">
+    <h2>Lovee you babee ❤️</h2>
+    <p>
+    This is one of the happiest day in my life. Thank you ya udh buat moment ini lebih memorable walaupun kinda fail. NGUAKAK weh bs masuk pake masker HAHAHHA. Sorry ya babee lain kali ak kasi warning dlu.
+    </p>
+  </div>
+  <div class="nav">
+    <button onclick="location.href='gifts3(8).html'">← Back </button>
+    <button onclick="location.href='gifts3(10).html'">Next →</button>
+  </div>
+</div>
+<audio id="bgMusic" loop>
+  <source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const music = document.getElementById("bgMusic");
+
+    // Restore last saved time
+    const savedTime = localStorage.getItem("musicTime");
+    music.currentTime = savedTime ? parseFloat(savedTime) : 0;
+
+    // Play if it was playing
+    if(localStorage.getItem("playMusic") === "true"){
+        music.play().catch(() => {});
+    }
+
+    // Keep saving current time
+    music.addEventListener("timeupdate", function(){
+        localStorage.setItem("musicTime", music.currentTime);
+    });
+});
+</script>
+</body>
+</html>

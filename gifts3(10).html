@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Memories 💞</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd1dc, #ff9a9e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.album {
+  width: 90%;
+  max-width: 1000px;
+  height: 600px;
+  background: #fffafc;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  position: relative;
+}
+
+/* Separator lines */
+.album::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: #f1c5d1;
+  left: 50%;
+  top: 0;
+}
+.album::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 100%;
+  background: #f1c5d1;
+  top: 50%;
+  left: 0;
+}
+
+.photo {
+  background: white;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  width: 430px;
+  height: 260px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Text */
+.text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  color: #444;
+  line-height: 1.8;
+}
+
+.nav {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 10px; /* space between Back and Next buttons */
+  left: 30px; /* distance from the left edge */
+}
+
+.nav button {
+  background: #ff4d6d;
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="album">
+
+  <!-- TOP LEFT PHOTO -->
+  <div class="photo">
+    <img src="foto18.jpeg">
+  </div>
+
+  <!-- TOP RIGHT TEXT -->
+  <div class="text">
+    <p>
+     kecewaa wehh kt ke dintaifung ga ada matcha xiaolongbao or the chocolate xiaolongbao 🙃. next kt hrs coba yg ada matcha xlb pokoknya.
+    </p>
+  </div>
+
+  <!-- BOTTOM LEFT TEXT -->
+  <div class="text">
+    <p>
+    sumpah kt terlalu loss weh finals. next bljr lebi serius se kataku HAHAHAHAHA. masih niatan pas midterm drpd finals. time files so fast anjir udh semester 2 ae.
+    </p>
+  </div>
+
+  <!-- BOTTOM RIGHT PHOTO -->
+  <div class="photo">
+    <img src="foto19.jpeg">
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button onclick="location.href='gifts3(9).html'">← Back </button>
+    <button onclick="location.href='gifts3(11).html'">Next →</button>
+  </div>
+
+</div>
+<audio id="bgMusic" loop>
+  <source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const music = document.getElementById("bgMusic");
+
+    // Restore last saved time
+    const savedTime = localStorage.getItem("musicTime");
+    music.currentTime = savedTime ? parseFloat(savedTime) : 0;
+
+    // Play if it was playing
+    if(localStorage.getItem("playMusic") === "true"){
+        music.play().catch(() => {});
+    }
+
+    // Keep saving current time
+    music.addEventListener("timeupdate", function(){
+        localStorage.setItem("musicTime", music.currentTime);
+    });
+});
+</script>
+</body>
+</html>
